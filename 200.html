@@ -24,7 +24,7 @@ footer{padding:26px 0;font-size:.78rem;color:color-mix(in srgb,var(--ink) 58%,tr
 footer a{color:var(--accent2);text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-.stat{min-height:auto;display:grid;grid-template-columns:1fr 340px;gap:70px;align-items:center;padding:76px 0 56px}
+.stat{min-height:auto;display:grid;grid-template-columns:1fr 340px;gap:clamp(48px,6vw,88px);align-items:center;padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,72px)}
 .stat h1{font-size:clamp(2.8rem,6.6vw,5.4rem);line-height:.94;letter-spacing:-.035em}
 .stat .sub{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:26px;display:block}
 .stat .lead{max-width:52ch;font-size:1.05rem;color:color-mix(in srgb,var(--ink) 70%,transparent);margin:28px 0 34px}
@@ -37,56 +37,12 @@ footer a{color:var(--accent2);text-decoration:none}
 .row .k{font-family:'Fraunces',serif;color:var(--accent2);font-size:.9rem}
 .row h3{font-size:1.08rem}
 .row p{font-size:.92rem;color:color-mix(in srgb,var(--ink) 70%,transparent)}
-.checklist{padding:64px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+.checklist{padding:clamp(56px,7vw,96px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
 .checklist h3{font-size:1rem;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .checklist p{font-size:.89rem;color:color-mix(in srgb,var(--ink) 68%,transparent)}
-.end{border-top:2px solid var(--ink);padding:56px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end{border-top:1px solid var(--ink);padding:clamp(48px,6vw,80px) 0;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .end h2{font-size:clamp(1.6rem,3vw,2.4rem)}
 @media(max-width:900px){.stat{grid-template-columns:1fr;min-height:0;padding:48px 0}.stat .pic{aspect-ratio:16/9;order:-1}.row{grid-template-columns:38px 1fr}.row p{grid-column:2}}
-
-/* ═══ PREMIUM POLISH ═══ */
-
-/* Διπλό περίγραμμα: hairline μέσα, offset έξω — αίσθηση τυπωμένου */
-.card,.tile,.svc,.mini,.quote,.counter{position:relative}
-.card::after,.svc::after,.mini::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent);
-}
-
-/* Σκιά δύο επιπέδων — κοντινή + μακρινή */
-.card{box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent),0 18px 44px -28px color-mix(in srgb,var(--ink) 42%,transparent)}
-
-/* Αρίθμηση ενοτήτων — editorial ρυθμός */
-.secno{font-family:var(--disp,Georgia),serif;font-size:.72rem;letter-spacing:.24em;color:var(--accent2);display:block;margin-bottom:10px;opacity:.85}
-
-/* Διαχωριστικό με κείμενο — όχι σκέτη γραμμή */
-.rule-label{display:flex;align-items:center;gap:16px;margin:0 0 22px}
-.rule-label::after{content:'';flex:1;height:1px;background:var(--line)}
-.rule-label span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);white-space:nowrap}
-
-/* Λίστα με checkmarks — καθαρή, όχι emoji */
-.checks{list-style:none;padding:0;margin:0}
-.checks li{position:relative;padding-left:26px;margin-bottom:11px;font-size:.94rem;color:color-mix(in srgb,var(--ink) 74%,transparent)}
-.checks li::before{content:'';position:absolute;left:0;top:.5em;width:9px;height:9px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(45deg) translateY(-2px)}
-
-/* Ζώνη στοιχείων — αίσθηση «επαγγελματικής ταυτότητας» */
-.idbar{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.idbar div{flex:1 1 200px;padding:18px 22px;border-right:1px solid var(--line)}
-.idbar div:last-child{border-right:0}
-.idbar b{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px;font-weight:500}
-.idbar span{font-size:.93rem}
-
-/* Hanging punctuation + optical alignment για τίτλους */
-h1,h2{text-indent:-0.06em}
-
-/* Λεπτή γραμμή κάτω από h2 σε editorial layouts */
-.ed-h2{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:26px}
-
-/* Φωτογραφία με κάδρο — αίσθηση galerie */
-.framed{padding:10px;background:color-mix(in srgb,var(--paper) 92%,var(--ink));box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
-.framed img{width:100%;display:block}
-
-@media(max-width:700px){.idbar div{border-right:0;border-bottom:1px solid var(--line)}}
 
 /* ═══ PREMIUM LAYER ═══ */
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -169,6 +125,235 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-off
   img{transition:none}
 }
 
+
+/* ═══ PREMIUM POLISH ═══ */
+
+/* Διπλό περίγραμμα: hairline μέσα, offset έξω — αίσθηση τυπωμένου */
+.card,.tile,.svc,.mini,.quote,.counter{position:relative}
+.card::after,.svc::after,.mini::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent);
+}
+
+/* Σκιά δύο επιπέδων — κοντινή + μακρινή */
+.card{box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent),0 18px 44px -28px color-mix(in srgb,var(--ink) 42%,transparent)}
+
+/* Αρίθμηση ενοτήτων — editorial ρυθμός */
+.secno{font-family:var(--disp,Georgia),serif;font-size:.72rem;letter-spacing:.24em;color:var(--accent2);display:block;margin-bottom:10px;opacity:.85}
+
+/* Διαχωριστικό με κείμενο — όχι σκέτη γραμμή */
+.rule-label{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.rule-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.rule-label span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);white-space:nowrap}
+
+/* Λίστα με checkmarks — καθαρή, όχι emoji */
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding-left:26px;margin-bottom:11px;font-size:.94rem;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.checks li::before{content:'';position:absolute;left:0;top:.5em;width:9px;height:9px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(45deg) translateY(-2px)}
+
+/* Ζώνη στοιχείων — αίσθηση «επαγγελματικής ταυτότητας» */
+.idbar{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.idbar div{flex:1 1 200px;padding:18px 22px;border-right:1px solid var(--line)}
+.idbar div:last-child{border-right:0}
+.idbar b{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px;font-weight:500}
+.idbar span{font-size:.93rem}
+
+/* Hanging punctuation + optical alignment για τίτλους */
+h1,h2{text-indent:-0.06em}
+
+/* Λεπτή γραμμή κάτω από h2 σε editorial layouts */
+.ed-h2{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:26px}
+
+/* Φωτογραφία με κάδρο — αίσθηση galerie */
+.framed{padding:10px;background:color-mix(in srgb,var(--paper) 92%,var(--ink));box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
+.framed img{width:100%;display:block}
+
+@media(max-width:700px){.idbar div{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ═══════════ PREMIUM REFERENCE LAYER ═══════════ */
+:root{
+  --r-sm:4px; --r-md:8px; --r-lg:14px; --r-xl:20px; --r-2xl:26px; --r-pill:999px;
+  /* Σκιές δύο επιπέδων — από rodis: κοντινή καθαρή + μακρινή χρωματισμένη */
+  --sh-1:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent),0 6px 18px -10px color-mix(in srgb,var(--ink) 22%,transparent);
+  --sh-2:0 2px 6px color-mix(in srgb,var(--ink) 7%,transparent),0 24px 56px -24px color-mix(in srgb,var(--ink) 38%,transparent);
+  --sh-3:0 30px 70px -20px color-mix(in srgb,var(--accent) 32%,transparent);
+  --max:1160px;
+}
+
+/* ── Τυπογραφία: optical details ── */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-feature-settings:"ss01","cv11","kern","liga";line-height:1.72}
+h1,h2,h3,h4{letter-spacing:-0.015em;text-wrap:balance;font-weight:500}
+
+/* ΑΝΤΙΘΕΣΗ ΚΛΙΜΑΚΑΣ: τεράστιο display vs μικρο-ετικέτα. Αυτό κάνει τη διαφορά. */
+h1{
+  font-size:clamp(2.9rem,7.2vw,5.6rem);
+  line-height:0.98;
+  letter-spacing:-0.035em;
+  font-weight:400;
+  font-feature-settings:"dlig","kern";
+}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.08;letter-spacing:-0.022em;font-weight:400}
+h3{line-height:1.22;font-weight:500}
+p{text-wrap:pretty;max-width:66ch}
+
+/* Σερίφ italic για έμφαση μέσα στον τίτλο — editorial κίνηση */
+em,.accent-serif,h1 em{
+  font-family:var(--disp,Georgia),serif;font-style:italic;font-weight:400;letter-spacing:-0.012em;
+}
+
+/* Eyebrow: 0.75rem / 500 / 0.22em / uppercase — από papargyri */
+.kicker,.eyebrow,.sub,.kind,.col-h{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.26em;text-transform:uppercase;
+  color:var(--accent);opacity:.9;
+}
+
+/* ── Κουμπιά: pill ή radius-lg, σκιά, micro-interaction ── */
+.btn,.btn-solid,.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  padding:0.86em 1.7em;border-radius:var(--r-pill);
+  font-size:0.92rem;font-weight:500;letter-spacing:0.005em;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,background .3s,color .3s,border-color .3s;
+  will-change:transform;
+}
+.btn-solid{background:var(--accent);color:var(--paper);box-shadow:var(--sh-1)}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.btn-ghost{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* ── Κάρτες: hairline + σκιά, ΟΧΙ βαριά περιγράμματα ── */
+.card,.svc,.mini,.tl,.quote{
+  background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);
+  border-radius:var(--r-xl);
+  box-shadow:var(--sh-1);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;
+}
+.card:hover,.svc:hover,.mini:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* ── Φωτογραφίες: κάδρο, σκιά, ζεστή επεξεργασία ── */
+img{border-radius:var(--r-lg)}
+figure,figure img{border-radius:var(--r-xl);overflow:hidden}
+.stat .pic,.heroimg,.split-img,.pic{box-shadow:var(--sh-2);border-radius:var(--r-2xl);overflow:hidden}
+.cover,.bleed{box-shadow:inset 0 -80px 120px -60px color-mix(in srgb,var(--ink) 70%,transparent)}
+.g-item{border-radius:var(--r-md);overflow:hidden;box-shadow:var(--sh-1);transition:transform .4s,box-shadow .4s}
+.g-item:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
+.gallery{gap:10px}
+
+/* ── Ενότητες: γενναιόδωρη ανάσα (+35% έναντι πριν) ── */
+section{padding-block:clamp(80px,10vw,148px)}
+section.tight{padding-block:clamp(48px,6vw,84px)}
+.wrap{max-width:var(--max);padding-inline:clamp(1.5rem,5vw,3rem);margin-inline:auto}
+
+/* Αέρας μέσα στις λίστες/γραμμές — η πυκνότητα σκοτώνει την αίσθηση */
+.row{padding-block:clamp(26px,3vw,38px) !important}
+.trow{padding-block:clamp(18px,2vw,26px) !important}
+.witem{padding-block:clamp(26px,3vw,36px) !important}
+.services p,.svc p,.mini p{line-height:1.68}
+
+/* ── Φωτογραφίες: ενιαίο color grade — μοιάζουν να ανήκουν μαζί ── */
+img{filter:saturate(0.92) contrast(1.04) brightness(1.01)}
+.stat .pic img,.heroimg img,.split-img img,.pic img,.cover img,.bleed img{
+  filter:saturate(0.94) contrast(1.05) brightness(1.02);
+}
+.g-item img,.mosaic img,.tile img{filter:saturate(0.9) contrast(1.06)}
+
+/* ── Διαχωριστικά: λεπτά, με αέρα ── */
+hr,.rule{height:1px;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);margin-block:0}
+
+/* ── Ζώνη στοιχείων ── */
+.idbar{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.idbar div{border-color:color-mix(in srgb,var(--ink) 9%,transparent)}
+.idbar b{font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);opacity:.85}
+
+/* ── Μαρκίζα: καθαρή, με fade στα άκρα ── */
+.marquee{
+  border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent);
+  padding-block:16px;background:color-mix(in srgb,var(--soft) 60%,var(--paper));
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.marquee-track{font-size:0.72rem;letter-spacing:0.22em;font-weight:500;gap:52px}
+
+/* ── Counters: ήσυχοι, τυπογραφικοί ── */
+.counters{border-radius:var(--r-xl);overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:var(--sh-1)}
+.counter b{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-0.03em;font-weight:400}
+.counter span{font-size:0.68rem;letter-spacing:0.2em;opacity:.65}
+
+/* ── Μαρτυρίες: χωρίς κουτί, με ραφινάτο εισαγωγικό ── */
+.quote{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-inline:0;border-bottom:0;border-radius:0;box-shadow:none;background:transparent}
+.quote blockquote{font-size:1.1rem;line-height:1.55;letter-spacing:-0.008em}
+.quote blockquote::before{content:'\201C';font-family:var(--disp,Georgia),serif;font-size:2.6rem;line-height:0;position:relative;top:.35em;margin-right:.08em;color:var(--accent);opacity:.55}
+
+/* ── FAQ: καθαρό accordion ── */
+details{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+details:last-of-type{border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+summary{padding-block:18px;cursor:pointer;font-size:1.02rem}
+summary::after{color:var(--accent);font-size:1.15rem;font-weight:300}
+details p{padding-bottom:18px;max-width:66ch}
+
+/* ── Focus & επιλογή κειμένου: λεπτομέρειες που νιώθονται ── */
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm)}
+
+/* ── Scrollbar διακριτικό (desktop) ── */
+@media(min-width:900px){
+  *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent}
+}
+
+/* ── Mobile: ροή και ανάσα ── */
+@media(max-width:700px){
+  h1{font-size:clamp(2.1rem,9vw,2.9rem)}
+  section{padding-block:48px}
+  .btn,.btn-solid,.btn-ghost{padding:0.82em 1.5em}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .card:hover,.svc:hover,.mini:hover,.btn-solid:hover,.g-item:hover{transform:none}
+}
+
+/* ── Hero: δύο CTA ── */
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:30px}
+
+/* ── Γραμμή εμπιστοσύνης ── */
+.trustrow{
+  display:flex;flex-wrap:wrap;gap:26px 34px;align-items:center;
+  padding-top:26px;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);
+}
+.trust{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:0.8rem;letter-spacing:0.04em;color:color-mix(in srgb,var(--ink) 62%,transparent);
+}
+.trust svg{
+  width:17px;height:17px;flex:0 0 17px;
+  fill:none;stroke:var(--accent);stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.85;
+}
+
+/* ── Εικονίδια σε απαλούς κυκλικούς δίσκους (όπως το πρότυπο) ── */
+.iconn{display:inline-flex}
+.icon-disk{
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;flex:0 0 52px;
+  background:color-mix(in srgb,var(--accent) 9%,var(--paper));
+  margin-bottom:18px;
+}
+.icon-disk svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svc-n{
+  display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:color-mix(in srgb,var(--accent) 9%,var(--paper));
+  color:var(--accent);font-size:0.78rem;letter-spacing:0.06em;
+  font-family:var(--body,inherit);margin-bottom:14px;
+}
+
+@media(max-width:700px){
+  .trustrow{gap:14px 22px;padding-top:22px}
+  .trust{font-size:0.76rem}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head><body>
 <main>
@@ -178,8 +363,8 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-off
     <span class="sub">Παθολόγος · Φιγαλείας 3</span>
     <h1>Ιατρείο στο Γαλάτσι</h1>
     <p class="lead">Παθολόγος στο Γαλάτσι. Επικοινωνήστε για πληροφορίες και ραντεβού.</p>
-    <a class="btn btn-solid" href="tel:2102911614">210 291 1614</a>
-    <div class="statline"><span>Φιγαλείας 3, Γαλάτσι</span><span>210 291 1614</span></div>
+    <div class="hero-actions"><a class="btn btn-solid" href="tel:2102911614">Κλείστε ραντεβού</a><a class="btn btn-ghost" href="#ypiresies">Δείτε τις υπηρεσίες</a></div>
+    <div class="trustrow"><span class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Φιγαλείας 3</span><span class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 005.5 5.5L15.5 12l5 2v3a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z"/></svg>210 291 1614</span></div>
   </div>
   <div class="pic shot par" data-speed=".04"><img src="img/s7-1.jpg" alt="ΠΑΠΑΓΕΩΡΓΙΟΥ ΠΟΛΥΞΕΝΗ" loading="eager"></div>
 </div></div>
